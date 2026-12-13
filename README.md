@@ -11,7 +11,10 @@
 - STM32U535CBT6，Cortex-M33，160MHz 主频
 - 128K Bytes Flash，274K Bytes RAM
 
-### LED & 按键
+### 时钟
+- 工程默认 **MSI 48 MHz**（`MSIRANGE_11`，无 PLL）；板载 8 MHz HSE 晶振 ×1，`LED` / `SPI_LCD_1.47inch` 工程走 HSE（8 MHz × 20 ÷ 1 = 160 MHz，`HSE_VALUE = 8000000`）
+
+### 按键 & LED
 - 用户 LED ×1（蓝色，PA0）
 - 用户按键 ×1（USER_KEY，PC13）
 
@@ -37,23 +40,15 @@
 
 | 路径 | 说明 |
 |------|------|
-| `HDK/` | 硬件开发套件（Hardware Development Kit） |
-| `HDK/U5C_LITE-Schematic.pdf` | 核心板原理图 |
-| `HDK/U5C_LITE-PinMap.md` | 板级引脚映射 |
-| `HDK/Altium-Designer-Libraries/U5C_LITE.PcbLib` | Altium Designer PCB 封装库 |
-| `HDK/Altium-Designer-Libraries/U5C_LITE.SchLib` | Altium Designer 原理图符号库 |
-| `HDK/Assembly-Drawing/` | 装配位号图（Assembly-Top / Assembly-Bottom） |
-| `HDK/Mechanical/` | 机械尺寸图 |
-| `SDK/Examples/` | 官方例程库（已适配 U5C_LITE，16 个工程） |
-| `SDK/LED/` | 独立工程：LED 参考工程 |
-| `SDK/SPI_LCD_1.47inch/` | 独立工程：1.47 寸 SPI LCD（ST7789） |
-| `SDK/SPI_FLASH/` | 独立工程：SPI Flash 读写（W25Q + SFUD 驱动，SPI2） |
-| `SDK/USBX_CDC_ACM/` | 独立工程：USBX CDC ACM 虚拟串口（ThreadX + USBX，USB DRD FS） |
-| `STM32_CubeMX_Keil_快速上手.md` | CubeMX/Keil 快速上手文档 |
-| `README.md` | 本说明文档（简体中文） |
-| `README_EN.md` | 英文说明文档 |
+| `SDK/` | 软件开发套件（Software Development Kit） |
+| `SDK/Examples/` | 外设驱动例程（8 个外设分类，16 个独立外设驱动例程） |
+| `SDK/Applications/` | 独立应用（LED / SPI_FLASH / SPI_LCD_1.47inch / USB_Device） |
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） |
+| `HDK/` | 硬件开发套件（原理图 / 引脚映射 / Altium 库） |
+| `HDK/U5C_LITE-PinMap.md` | 板级引脚定义 |
+| `README.md` / `README_EN.md` | 本说明文档（中文 / 英文） |
 
-## 四、Examples 例程库（共 16 个）
+## 四、Examples 例程库（8 类 / 共 16 个独立外设驱动例程）
 
 | 分类 | 例程名称 |
 |------|----------|
@@ -75,3 +70,15 @@
 | USART | USART_SlaveMode_DMA |
 
 > 分类统计：DMA(2)、FLASH(1)、GPIO(2)、I2C(2)、PWR(3)、RTC(2)、SPI(2)、USART(2)
+
+## 五、独立工程（共 5 个）
+
+| 工程 | 说明 | 工程数 |
+|------|------|:---:|
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） | 1 |
+| `SDK/Applications/LED/` | 独立工程：LED 参考工程 | 1 |
+| `SDK/Applications/SPI_FLASH/` | 独立工程：SPI Flash 读写（W25Q + SFUD 驱动，SPI2） | 1 |
+| `SDK/Applications/SPI_LCD_1.47inch/` | 独立工程：1.47 寸 SPI LCD（ST7789） | 1 |
+| `SDK/Applications/USB_Device/` | USB Device 例程（USBX_CDC_ACM） | 1 |
+
+> 工程总数：Examples **16** 个 + 独立工程 **5** 个 = **21** 个

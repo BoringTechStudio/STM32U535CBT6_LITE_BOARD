@@ -11,7 +11,10 @@ English | [简体中文](./README.md)
 - STM32U535CBT6, Cortex-M33, 160 MHz core clock
 - 128 KB Flash, 274 KB RAM
 
-### LED & Button
+### Clock
+- Projects run from the **MSI at 48 MHz** (`MSIRANGE_11`, no PLL); the board carries an 8 MHz HSE crystal, used by the `LED` / `SPI_LCD_1.47inch` projects (8 MHz × 20 ÷ 1 = 160 MHz, `HSE_VALUE = 8000000`)
+
+### Buttons & LEDs
 - User LED ×1 (blue, PA0)
 - User button ×1 (USER_KEY, PC13)
 
@@ -37,23 +40,15 @@ English | [简体中文](./README.md)
 
 | Path | Description |
 |------|------|
-| `HDK/` | Hardware Development Kit |
-| `HDK/U5C_LITE-Schematic.pdf` | Board schematic |
+| `SDK/` | Software Development Kit |
+| `SDK/Examples/` | Peripheral driver examples (8 peripheral categories, 16 standalone peripheral driver examples) |
+| `SDK/Applications/` | Standalone applications (LED / SPI_FLASH / SPI_LCD_1.47inch / USB_Device) |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) |
+| `HDK/` | Hardware Development Kit (schematic / pin map / Altium libraries) |
 | `HDK/U5C_LITE-PinMap.md` | Board-level pin map |
-| `HDK/Altium-Designer-Libraries/U5C_LITE.PcbLib` | Altium Designer PCB footprint library |
-| `HDK/Altium-Designer-Libraries/U5C_LITE.SchLib` | Altium Designer schematic symbol library |
-| `HDK/Assembly-Drawing/` | Assembly drawing (Assembly-Top / Assembly-Bottom) |
-| `HDK/Mechanical/` | Mechanical dimension drawings |
-| `SDK/Examples/` | Official example library (adapted to U5C_LITE, 16 projects) |
-| `SDK/LED/` | Standalone project: LED reference |
-| `SDK/SPI_LCD_1.47inch/` | Standalone project: 1.47" SPI LCD (ST7789) |
-| `SDK/SPI_FLASH/` | Standalone project: SPI flash read/write (W25Q + SFUD driver, SPI2) |
-| `SDK/USBX_CDC_ACM/` | Standalone project: USBX CDC ACM virtual COM port (ThreadX + USBX, USB DRD FS) |
-| `STM32_CubeMX_Keil_快速上手.md` | CubeMX/Keil quick-start guide (Chinese) |
-| `README.md` | This document (Simplified Chinese) |
-| `README_EN.md` | English version of this document |
+| `README.md` / `README_EN.md` | This document (Chinese / English) |
 
-## 4. Examples Library (16 in total)
+## 4. Examples Library (8 categories / 16 standalone peripheral driver examples)
 
 | Category | Example |
 |------|----------|
@@ -74,4 +69,16 @@ English | [简体中文](./README.md)
 | USART | USART_SlaveMode |
 | USART | USART_SlaveMode_DMA |
 
-> Category count: DMA(2), FLASH(1), GPIO(2), I2C(2), PWR(3), RTC(2), SPI(2), USART(2)
+> Category stats: DMA(2), FLASH(1), GPIO(2), I2C(2), PWR(3), RTC(2), SPI(2), USART(2)
+
+## 5. Standalone Projects (5 in total)
+
+| Project | Description | Count |
+|------|------|:---:|
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) | 1 |
+| `SDK/Applications/LED/` | Standalone project: LED reference | 1 |
+| `SDK/Applications/SPI_FLASH/` | Standalone project: SPI flash read/write (W25Q + SFUD driver, SPI2) | 1 |
+| `SDK/Applications/SPI_LCD_1.47inch/` | Standalone project: 1.47" SPI LCD (ST7789) | 1 |
+| `SDK/Applications/USB_Device/` | USB Device examples (USBX_CDC_ACM) | 1 |
+
+> Total projects: Examples **16** + standalone **5** = **21**
